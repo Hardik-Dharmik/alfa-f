@@ -1,23 +1,24 @@
 import { useState } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
+import { useCart } from './context/CartContext'
 import AdminLayout from './layouts/AdminLayout'
 import UserLayout from './layouts/UserLayout'
 import AdminDashboardPage from './pages/admin/AdminDashboardPage'
+import CartPage from './pages/user/CartPage'
 import CategoryProductsPage from './pages/user/CategoryProductsPage'
+import CheckoutPage from './pages/user/CheckoutPage'
 import ColorProductsPage from './pages/user/ColorProductsPage'
 import ProductDetailsPage from './pages/user/ProductDetailsPage'
 import StorefrontPage from './pages/user/StorefrontPage'
 
 function App() {
   const [search, setSearch] = useState('')
-  const [cartCount, setCartCount] = useState(0)
-  const [cartOpenSignal, setCartOpenSignal] = useState(0)
+  const { cartCount } = useCart()
 
   const userLayoutProps = {
     search,
     onSearchChange: setSearch,
     cartCount,
-    onCartClick: () => setCartOpenSignal((prev) => prev + 1),
   }
 
   return (
@@ -26,11 +27,23 @@ function App() {
         path='/'
         element={
           <UserLayout {...userLayoutProps}>
-            <StorefrontPage
-              search={search}
-              cartOpenSignal={cartOpenSignal}
-              onCartCountChange={setCartCount}
-            />
+            <StorefrontPage search={search} />
+          </UserLayout>
+        }
+      />
+      <Route
+        path='/cart'
+        element={
+          <UserLayout {...userLayoutProps}>
+            <CartPage />
+          </UserLayout>
+        }
+      />
+      <Route
+        path='/checkout'
+        element={
+          <UserLayout {...userLayoutProps}>
+            <CheckoutPage />
           </UserLayout>
         }
       />

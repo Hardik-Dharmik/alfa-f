@@ -10,7 +10,7 @@ function ProductCard({ product, onAddToCart }) {
 
   return (
     <article
-      className='cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-white'
+      className='group cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg'
       onClick={goToDetails}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -22,7 +22,11 @@ function ProductCard({ product, onAddToCart }) {
       tabIndex={0}
       aria-label={`View details for ${product.name}`}
     >
-      <img src={product.image} alt={product.name} className='h-44 w-full object-cover' />
+      <img
+        src={product.image}
+        alt={product.name}
+        className='h-44 w-full object-cover transition-transform duration-300 group-hover:scale-105'
+      />
       <div className='p-4'>
         <p className='text-xs font-semibold text-slate-500'>{product.category}</p>
         <h3 className='mt-1 text-base font-bold'>{product.name}</h3>
@@ -40,7 +44,7 @@ function ProductCard({ product, onAddToCart }) {
                 e.stopPropagation()
                 onAddToCart(product)
               }}
-              className='rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white'
+              className='rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white transition-all duration-200 hover:bg-slate-800'
             >
               Add to Cart
             </button>
@@ -49,7 +53,7 @@ function ProductCard({ product, onAddToCart }) {
                 e.stopPropagation()
                 goToDetails()
               }}
-              className='rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700'
+              className='rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 transition-all duration-200 hover:bg-slate-50'
             >
               View Details
             </button>

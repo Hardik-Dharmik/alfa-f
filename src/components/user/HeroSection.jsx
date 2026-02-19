@@ -1,6 +1,6 @@
 function HeroSection({ onShopNow }) {
   return (
-    <section className='mb-8 rounded-3xl bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 p-8 text-white sm:p-12'>
+    <section className='mb-8 rounded-3xl bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 p-8 text-white transition-all duration-300 sm:p-12'>
       <p className='text-sm uppercase tracking-[0.2em] text-slate-300'>
         Alfa Uniforms
       </p>
@@ -13,7 +13,7 @@ function HeroSection({ onShopNow }) {
       </p>
       <button
         onClick={onShopNow}
-        className='mt-6 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-slate-900'
+        className='mt-6 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition-all duration-200 hover:-translate-y-0.5 hover:bg-slate-100'
       >
         Shop Now
       </button>

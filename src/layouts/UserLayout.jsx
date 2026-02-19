@@ -6,7 +6,6 @@ function UserLayout({
   search,
   onSearchChange,
   cartCount,
-  onCartClick,
 }) {
   return (
     <div className="min-h-screen bg-[#f6f8f5] font-['Space_Grotesk',sans-serif] text-slate-900">
@@ -14,7 +13,6 @@ function UserLayout({
         search={search}
         onSearchChange={onSearchChange}
         cartCount={cartCount}
-        onCartClick={onCartClick}
       />
       <main>{children}</main>
       <UserFooter />

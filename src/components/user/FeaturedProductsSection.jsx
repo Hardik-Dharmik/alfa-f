@@ -17,7 +17,7 @@ function FeaturedProductsSection({
         <select
           value={sortBy}
           onChange={(e) => onSortChange(e.target.value)}
-          className='rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm'
+          className='rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm transition-all duration-200 focus:border-slate-400 focus:outline-none'
         >
           <option value='popular'>Most Popular</option>
           <option value='rating'>Top Rated</option>
@@ -31,7 +31,7 @@ function FeaturedProductsSection({
           <button
             key={category}
             onClick={() => onCategoryChange(category)}
-            className={`rounded-full border px-4 py-2 text-sm ${
+            className={`rounded-full border px-4 py-2 text-sm transition-all duration-200 hover:-translate-y-0.5 ${
               activeCategory === category
                 ? 'border-slate-900 bg-slate-900 text-white'
                 : 'border-slate-200 bg-white'
