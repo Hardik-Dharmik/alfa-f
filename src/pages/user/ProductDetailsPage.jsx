@@ -2,14 +2,12 @@ import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import RatingStars from '../../components/shared/RatingStars'
 import { useCart } from '../../context/CartContext'
-import { useToast } from '../../context/ToastContext'
 import { products } from '../../data/products'
 
 function ProductDetailsPage() {
   const { productId = '' } = useParams()
   const navigate = useNavigate()
   const { addToCart } = useCart()
-  const { addToast } = useToast()
   const product = products.find((item) => String(item.id) === String(productId))
   const [selectedSize, setSelectedSize] = useState(product?.size?.[0] ?? '')
   const [quantity, setQuantity] = useState(1)
@@ -100,10 +98,6 @@ function ProductDetailsPage() {
               <button
                 onClick={() => {
                   addToCart(product, { size: selectedSize, qty: quantity })
-                  addToast(
-                    `Added ${quantity} item(s), size ${selectedSize}, to cart.`,
-                    'success'
-                  )
                 }}
                 className='rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white'
               >
@@ -112,7 +106,6 @@ function ProductDetailsPage() {
               <button
                 onClick={() => {
                   addToCart(product, { size: selectedSize, qty: quantity })
-                  addToast('Redirecting to cart for checkout', 'info')
                   navigate('/cart')
                 }}
                 className='rounded-lg border border-slate-900 px-4 py-2.5 text-sm font-semibold text-slate-900'
